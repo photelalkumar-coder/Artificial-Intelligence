@@ -3,6 +3,9 @@ desktop/node_modules
 desktop/dist
 desktop/*.app
 mobile/node_modules
+android-app/.gradle
+android-app/app/build
+android-app/local.properties
 .next
 .env
 .env.local

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI in Healthcare — Connect Server</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #0a2048 0%, #030816 70%);
+      color: #f8fafc;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 22px;
+      padding: 26px;
+      background: rgba(11, 23, 48, 0.88);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(6, 182, 212, 0.16);
+      color: #67e8f9;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+    h1 { font-size: 22px; margin: 14px 0 8px; line-height: 1.25; }
+    p { font-size: 13px; color: #94a3b8; line-height: 1.5; margin: 0 0 18px; }
+    .err {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+      font-size: 12px;
+    }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; color: #cbd5e1; }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: #040b18;
+      color: #f8fafc;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 14px;
+    }
+    input:focus { border-color: #22d3ee; }
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: white;
+      background: linear-gradient(90deg, #06b6d4, #8b5cf6);
+      cursor: pointer;
+    }
+    .tips {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+    code { color: #67e8f9; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">AI in Healthcare · Android App</span>
+    <h1>Connect Your Live App Server</h1>
+    <p>Enter your deployed Vercel HTTPS URL or your laptop's local Wi-Fi URL to launch all 9 AI Healthcare tools.</p>
+
+    <div id="errBox" class="err">Could not reach that server URL. Verify your internet/Wi-Fi and server address, then try again.</div>
+
+    <label for="urlInput">App Server URL</label>
+    <input id="urlInput" type="url" placeholder="https://your-app.vercel.app or http://192.168.1.15:3000" />
+    <button type="button" onclick="connectNow()">Launch AI Healthcare App</button>
+
+    <div class="tips">
+      <strong>Tips:</strong><br/>
+      • <strong>Anywhere (Internet):</strong> Paste your <code>https://...vercel.app</code> link.<br/>
+      • <strong>Same Wi-Fi (Laptop):</strong> Run <code>ipconfig getifaddr en0</code> on Mac and enter <code>http://&lt;IP&gt;:3000</code>.
+    </div>
+  </div>
+  <script>
+    (function () {
+      if (window.location.search.indexOf('error=1') !== -1) {
+        document.getElementById('errBox').style.display = 'block';
+      }
+      try {
+        if (window.AndroidAppBridge) {
+          var saved = window.AndroidAppBridge.getSavedUrl();
+          if (saved) document.getElementById('urlInput').value = saved;
+        }
+      } catch (e) {}
+    })();
+
+    function connectNow() {
+      var val = document.getElementById('urlInput').value.trim();
+      if (!val) return;
+      if (window.AndroidAppBridge) {
+        window.AndroidAppBridge.saveAndOpenUrl(val);
+      } else {
+        window.location.href = val;
+      }
+    }
+  </script>
+</body>
+</html>
