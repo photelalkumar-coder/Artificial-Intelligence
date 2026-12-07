@@ -35,7 +35,7 @@ jobs:
         working-directory: android-app
         env:
           APP_URL: ${{ github.event.inputs.app_url || '' }}
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Rename and Upload APK Artifact
         uses: actions/upload-artifact@v4
