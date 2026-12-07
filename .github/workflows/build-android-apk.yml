@@ -13,6 +13,9 @@ on:
         required: false
         default: ''
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -39,20 +42,24 @@ jobs:
         working-directory: android-app
         env:
           APP_URL: ${{ github.event.inputs.app_url || '' }}
-        run: |
-          set +e
-          gradle assembleDebug --no-daemon > /tmp/gradle.log 2>&1
-          CODE=$?
-          cat /tmp/gradle.log
-          if [ $CODE -ne 0 ]; then
-            ERR=$(tail -n 35 /tmp/gradle.log | tr '\n' ' ')
-            echo "::error::$ERR"
-            exit $CODE
-          fi
+        run: gradle assembleDebug --no-daemon
+
+      - name: Prepare APK file
+        run: cp android-app/app/build/outputs/apk/debug/app-debug.apk AI-in-Healthcare.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: AI-in-Healthcare-Android-APK
-          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          path: AI-in-Healthcare.apk
           if-no-files-found: error
+
+      - name: Publish APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete apk-latest --yes 2>/dev/null || true
+          gh release create apk-latest AI-in-Healthcare.apk \
+            --title "AI in Healthcare Android APK (Latest)" \
+            --notes "Installable Android APK for Artificial Intelligence in Healthcare." \
+            --latest
