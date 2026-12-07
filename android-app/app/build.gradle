@@ -6,12 +6,12 @@ def bakedUrl = System.getenv("APP_URL") ?: ""
 
 android {
     namespace 'com.aihealthcare.app'
-    compileSdk 35
+    compileSdk 34
 
     defaultConfig {
         applicationId "com.aihealthcare.app"
         minSdk 24
-        targetSdk 35
+        targetSdk 34
         versionCode 1
         versionName "1.0.0"
         buildConfigField "String", "DEFAULT_APP_URL", "\"${bakedUrl}\""
@@ -35,6 +35,7 @@ android {
 }
 
 dependencies {
-    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.activity:activity:1.8.2'
     implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
 }
