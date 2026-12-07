@@ -3,7 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-APP_DIR="$SCRIPT_DIR/AI in Healthcare.app"
+APP_DIR="$SCRIPT_DIR/AI Health.app"
 
 rm -rf "$APP_DIR"
 mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources"
@@ -23,7 +23,7 @@ cat > "$APP_DIR/Contents/Info.plist" << 'PLIST'
   <key>CFBundleIdentifier</key>
   <string>com.aihealthcare.macapp</string>
   <key>CFBundleName</key>
-  <string>AI in Healthcare</string>
+  <string>AI Health</string>
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>

@@ -100,7 +100,7 @@ async function createWindow() {
     height: 840,
     minWidth: 390,
     minHeight: 680,
-    title: 'Artificial Intelligence in Healthcare',
+    title: 'AI Health',
     backgroundColor: '#030816',
     icon: appIcon,
     titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',

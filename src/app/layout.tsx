@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   title: 'Artificial Intelligence in Healthcare | Smarter Healthcare. Better Decisions.',
   description:
     'Premium AI healthcare education and decision-support app featuring symptom guidance, blood pressure checking, BMI calculator, diabetes & heart assessments, medical report decoding, AI Copilot, and wellness timelines.',
-  applicationName: 'Artificial Intelligence in Healthcare',
+  applicationName: 'AI Health',
   appleWebApp: {
     capable: true,
     title: 'AI Health',

@@ -15,7 +15,7 @@
   },
   "build": {
     "appId": "com.aihealthcare.desktop",
-    "productName": "Artificial Intelligence in Healthcare",
+    "productName": "AI Health",
     "directories": {
       "output": "dist"
     },

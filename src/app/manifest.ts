@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Artificial Intelligence in Healthcare',
+    name: 'AI Health',
     short_name: 'AI Health',
     description:
       'Smarter Healthcare. Better Decisions. Healthier Future. Interactive AI symptom, vitals, report decoder, and wellness app.',

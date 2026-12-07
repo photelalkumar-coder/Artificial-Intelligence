@@ -45,13 +45,13 @@ jobs:
         run: gradle assembleDebug --no-daemon
 
       - name: Prepare APK file
-        run: cp android-app/app/build/outputs/apk/debug/app-debug.apk AI-in-Healthcare.apk
+        run: cp android-app/app/build/outputs/apk/debug/app-debug.apk AI-Health.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: AI-in-Healthcare-Android-APK
-          path: AI-in-Healthcare.apk
+          name: AI-Health-Android-APK
+          path: AI-Health.apk
           if-no-files-found: error
 
       - name: Publish APK to GitHub Release
@@ -59,7 +59,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete apk-latest --yes 2>/dev/null || true
-          gh release create apk-latest AI-in-Healthcare.apk \
-            --title "AI in Healthcare Android APK (Latest)" \
-            --notes "Installable Android APK for Artificial Intelligence in Healthcare." \
+          gh release create apk-latest AI-Health.apk \
+            --title "AI Health Android APK (Latest)" \
+            --notes "Installable Android APK for AI Health (Artificial Intelligence in Healthcare)." \
             --latest
