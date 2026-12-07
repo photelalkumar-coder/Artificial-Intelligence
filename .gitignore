@@ -6,6 +6,7 @@ mobile/node_modules
 android-app/.gradle
 android-app/app/build
 android-app/local.properties
+AI-in-Healthcare.apk
 .next
 .env
 .env.local
