@@ -28,8 +28,6 @@ jobs:
 
       - name: Verify Android SDK & Accept Licenses
         run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          ls -la "$ANDROID_HOME/platforms" || true
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
 
       - name: Setup Gradle 8.7
@@ -41,7 +39,16 @@ jobs:
         working-directory: android-app
         env:
           APP_URL: ${{ github.event.inputs.app_url || '' }}
-        run: gradle assembleDebug --no-daemon --info
+        run: |
+          set +e
+          gradle assembleDebug --no-daemon > /tmp/gradle.log 2>&1
+          CODE=$?
+          cat /tmp/gradle.log
+          if [ $CODE -ne 0 ]; then
+            ERR=$(tail -n 35 /tmp/gradle.log | tr '\n' ' ')
+            echo "::error::$ERR"
+            exit $CODE
+          fi
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
