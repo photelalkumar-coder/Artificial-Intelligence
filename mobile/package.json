@@ -1,0 +1,17 @@
+{
+  "name": "ai-healthcare-mobile",
+  "version": "1.0.0",
+  "description": "Capacitor Android & iOS mobile shell for Artificial Intelligence in Healthcare",
+  "scripts": {
+    "cap:add:android": "npx cap add android",
+    "cap:add:ios": "npx cap add ios",
+    "cap:sync": "npx cap sync",
+    "cap:open:android": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/ios": "^6.2.0"
+  }
+}

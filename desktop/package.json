@@ -1,0 +1,32 @@
+{
+  "name": "ai-healthcare-desktop",
+  "version": "1.0.0",
+  "description": "Standalone Desktop App for Artificial Intelligence in Healthcare",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.aihealthcare.desktop",
+    "productName": "Artificial Intelligence in Healthcare",
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "category": "public.app-category.healthcare-fitness",
+      "icon": "../public/icons/icon-512.png",
+      "target": ["dmg", "zip"]
+    },
+    "win": {
+      "icon": "../public/icons/icon-512.png",
+      "target": ["nsis"]
+    }
+  }
+}

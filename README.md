@@ -9,12 +9,25 @@ A modern, responsive Next.js + TypeScript healthcare technology platform featuri
 - **Backend & Security:** Next.js Route Handlers (`server-only` AI integration, Zod validation, HMAC-SHA256 HTTP-only session cookies, in-memory report parsing with PII masking)
 - **Database & Auth:** Supabase (`@supabase/supabase-js`) when configured, plus a zero-config local signed session & store fallback for instant Demo Mode
 
-## Quick Start
+## Quick Start (Web & PWA App)
 ```bash
 npm install
 npm run dev
 ```
-Open http://localhost:3000 in your browser.
+Open http://localhost:3000 in your browser (supports one-click **Install App** as a PWA on Chrome, Edge, Android, iOS Safari, and Mac Safari).
+
+## Standalone Desktop App (macOS / Windows)
+```bash
+npm --prefix desktop install
+npm run desktop
+```
+Package a macOS `.dmg` / `.app` installer:
+```bash
+npm --prefix desktop run build:mac
+```
+
+## Mobile App Wrapper (Android & iOS via Capacitor)
+See `mobile/capacitor.config.ts`. After deploying the Next.js backend to Vercel (or another HTTPS host), set `AI_HEALTH_MOBILE_URL` and run `npx cap add android` / `npx cap add ios` inside `mobile/`.
 
 ## Environment Variables (Optional)
 Copy `.env.example` to `.env.local` to connect live AI or Supabase:
