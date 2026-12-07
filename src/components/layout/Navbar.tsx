@@ -18,8 +18,8 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '@/components/providers/AppProvider';
-
 import { HEALTH_TOOLS } from '@/lib/toolsCatalog';
+import { AppInstallButton } from '@/components/pwa/AppShellControls';
 
 const basicLinks = HEALTH_TOOLS.filter((item) => item.tier === 'basic');
 const advancedLinks = HEALTH_TOOLS.filter((item) => item.tier === 'advanced');
@@ -200,6 +200,7 @@ export function Navbar() {
 
         {/* Actions */}
         <div className="flex items-center gap-2">
+          <AppInstallButton />
           <button
             type="button"
             onClick={() => setSearchOpen(true)}

@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
@@ -9,14 +9,35 @@ import '@fontsource/plus-jakarta-sans/800.css';
 import './globals.css';
 import { AppProvider } from '@/components/providers/AppProvider';
 import { Navbar } from '@/components/layout/Navbar';
+import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { Footer } from '@/components/layout/Footer';
 import { SearchModal } from '@/components/layout/SearchModal';
 import { PageTransitionLoader } from '@/components/shared/PageTransitionLoader';
 
+export const viewport: Viewport = {
+  themeColor: '#06B6D4',
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
+
 export const metadata: Metadata = {
   title: 'Artificial Intelligence in Healthcare | Smarter Healthcare. Better Decisions.',
   description:
-    'Premium AI healthcare education and decision-support platform featuring symptom guidance, blood pressure checking, diabetes & heart assessments, medical report decoding, and wellness timelines.',
+    'Premium AI healthcare education and decision-support app featuring symptom guidance, blood pressure checking, BMI calculator, diabetes & heart assessments, medical report decoding, AI Copilot, and wellness timelines.',
+  applicationName: 'Artificial Intelligence in Healthcare',
+  appleWebApp: {
+    capable: true,
+    title: 'AI Health',
+    statusBarStyle: 'black-translucent',
+  },
+  icons: {
+    icon: [
+      { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
 };
 
 export default function RootLayout({
@@ -42,8 +63,9 @@ export default function RootLayout({
             </div>
             <Navbar />
             <SearchModal />
-            <main className="flex-1">{children}</main>
+            <main className="flex-1 pb-20 lg:pb-0">{children}</main>
             <Footer />
+            <MobileBottomNav />
           </div>
         </AppProvider>
       </body>

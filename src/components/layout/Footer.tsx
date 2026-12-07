@@ -9,7 +9,7 @@ export function Footer() {
   const { t } = useApp();
 
   return (
-    <footer className="mt-20 border-t border-slate-200/80 bg-white/70 backdrop-blur-lg dark:border-cyan-400/10 dark:bg-navy-950/90">
+    <footer className="mt-20 border-t border-slate-200/80 bg-white/70 pb-16 backdrop-blur-lg dark:border-cyan-400/10 dark:bg-navy-950/90 lg:pb-0">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
