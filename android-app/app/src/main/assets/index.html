@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AI Health — Artificial Intelligence in Healthcare</title>
+  <style>
+    :root {
+      --bg: #030816;
+      --card: rgba(12, 25, 52, 0.88);
+      --card2: rgba(8, 18, 38, 0.92);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(56, 189, 248, 0.18);
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+    }
+    html.light {
+      --bg: #f4f8fc;
+      --card: rgba(255, 255, 255, 0.94);
+      --card2: rgba(241, 245, 249, 0.95);
+      --text: #060e1f;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.1);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      min-height: 100vh;
+    }
+    .glow-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(6,182,212,0.18), transparent 45%),
+        radial-gradient(circle at 90% 15%, rgba(139,92,246,0.16), transparent 45%);
+    }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(16px);
+      background: rgba(3, 8, 22, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    html.light header { background: rgba(255,255,255,0.88); }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 11px;
+      background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 16px;
+      box-shadow: 0 6px 18px rgba(6,182,212,0.35);
+    }
+    .brand-title { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 10px; color: var(--cyan); font-weight: 600; }
+    .header-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    main { padding: 16px; max-width: 720px; margin: 0 auto; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px; margin-bottom: 14px;
+      box-shadow: 0 14px 36px -12px rgba(0,0,0,0.45);
+    }
+    .pill {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      background: rgba(6,182,212,0.14); color: var(--cyan); border: 1px solid rgba(34,211,238,0.3);
+    }
+    .pill-adv { background: rgba(139,92,246,0.15); color: var(--violet); border-color: rgba(167,139,250,0.35); }
+    .pill-basic { background: rgba(16,185,129,0.15); color: var(--emerald); border-color: rgba(52,211,153,0.35); }
+    .pill-warn { background: rgba(245,158,11,0.14); color: var(--amber); border-color: rgba(251,191,36,0.3); }
+    h1 { font-size: 26px; line-height: 1.15; margin: 12px 0 8px; letter-spacing: -0.02em; }
+    h2 { font-size: 19px; margin: 0 0 8px; }
+    h3 { font-size: 15px; margin: 0 0 6px; }
+    .grad { background: linear-gradient(90deg, #22d3ee, #38bdf8, #a78bfa); -webkit-background-clip: text; color: transparent; }
+    p { font-size: 13px; line-height: 1.55; color: var(--muted); margin: 0 0 10px; }
+    .btn {
+      width: 100%; border: none; border-radius: 13px; padding: 13px 16px;
+      font-size: 14px; font-weight: 700; color: #fff; cursor: pointer;
+      background: linear-gradient(90deg, #06b6d4, #7c3aed);
+      box-shadow: 0 8px 24px -6px rgba(6,182,212,0.45);
+    }
+    .btn-sec {
+      width: 100%; border: 1px solid var(--border); border-radius: 13px; padding: 12px 14px;
+      font-size: 13px; font-weight: 700; color: var(--text); background: var(--card2); cursor: pointer;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .tool-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 14px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .tool-card:active { transform: scale(0.98); }
+    .input, select, textarea {
+      width: 100%; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card2); color: var(--text); padding: 11px 12px;
+      font-size: 14px; outline: none; margin-bottom: 10px; font-family: inherit;
+    }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; }
+    .chip {
+      display: inline-block; padding: 7px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--card2); color: var(--muted); margin: 0 6px 8px 0; cursor: pointer;
+    }
+    .chip.active { background: rgba(6,182,212,0.18); color: var(--cyan); border-color: var(--cyan); }
+    .notice {
+      border-radius: 14px; border: 1px solid rgba(251,191,36,0.3); background: rgba(245,158,11,0.1);
+      padding: 11px 13px; font-size: 11.5px; line-height: 1.5; color: #fde68a; margin-bottom: 14px;
+    }
+    html.light .notice { color: #92400e; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tab-btn {
+      flex: 1; padding: 9px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--card2); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: linear-gradient(90deg, #06b6d4, #7c3aed); color: #fff; border-color: transparent; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      background: rgba(3, 8, 22, 0.94); backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border); padding: 6px 6px 10px;
+    }
+    html.light .bottom-nav { background: rgba(255,255,255,0.95); }
+    .nav-item {
+      border: none; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 6px 2px; border-radius: 12px; font-size: 10px; font-weight: 700; cursor: pointer;
+    }
+    .nav-item.active { color: var(--cyan); background: rgba(6,182,212,0.12); }
+    .result-box {
+      border-radius: 16px; border: 1px solid rgba(34,211,238,0.28);
+      background: rgba(6,182,212,0.06); padding: 14px; margin-top: 12px;
+    }
+    .chat-msg { padding: 11px 13px; border-radius: 14px; font-size: 13px; line-height: 1.5; margin-bottom: 10px; }
+    .chat-user { background: linear-gradient(90deg, #06b6d4, #7c3aed); color: #fff; margin-left: 28px; }
+    .chat-bot { background: var(--card2); border: 1px solid var(--border); margin-right: 20px; }
+    .hidden { display: none !important; }
+    input[type="range"] { width: 100%; accent-color: #06b6d4; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="glow-bg"></div>
+
+  <header>
+    <div class="brand" onclick="openView('home')">
+      <div class="logo">AI</div>
+      <div>
+        <div class="brand-title">AI Health</div>
+        <div class="brand-sub" id="hdrSub">Smarter Healthcare · Mobile App</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="toggleLang()" id="langBtn">EN</button>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">☀️</button>
+    </div>
+  </header>
+
+  <main id="appRoot"></main>
+
+  <nav class="bottom-nav" aria-label="Bottom Navigation">
+    <button class="nav-item active" data-tab="home" onclick="openView('home')">
+      <span>🏠</span><span id="navHome">Home</span>
+    </button>
+    <button class="nav-item" data-tab="tools" onclick="openView('tools')">
+      <span>🩺</span><span id="navTools">Tools</span>
+    </button>
+    <button class="nav-item" data-tab="ai-assistant" onclick="openView('ai-assistant')">
+      <span>🤖</span><span id="navCopilot">Copilot</span>
+    </button>
+    <button class="nav-item" data-tab="report-analyzer" onclick="openView('report-analyzer')">
+      <span>📄</span><span id="navReport">Report</span>
+    </button>
+    <button class="nav-item" data-tab="dashboard" onclick="openView('dashboard')">
+      <span>📊</span><span id="navDash">Dashboard</span>
+    </button>
+  </nav>
+
+  <script>
+    const STATE = {
+      view: 'home',
+      lang: localStorage.getItem('aih_lang') || 'en',
+      theme: localStorage.getItem('aih_theme') || 'dark',
+      tierFilter: 'all',
+      history: JSON.parse(localStorage.getItem('aih_history') || '[]'),
+      vitals: JSON.parse(localStorage.getItem('aih_vitals') || JSON.stringify([
+        { date: 'Baseline', sys: 120, dia: 78, hr: 70, glu: 94 }
+      ])),
+      selectedSymptoms: ['Fever', 'Fatigue'],
+      chat: [
+        { role: 'bot', text: 'Hello! I am your AI Health Education Copilot. Ask any health term, lab value, or doctor-visit preparation question (English or हिन्दी).' }
+      ]
+    };
+
+    const TOOLS = [
+      { id: 'symptom-checker', tier: 'basic', icon: '🩺', en: 'AI Symptom Checker', hi: 'AI लक्षण जांच', desc: 'Possible educational causes, urgency & next steps.' },
+      { id: 'blood-pressure', tier: 'basic', icon: '❤️', en: 'BP & Vitals Checker', hi: 'ब्लड प्रेशर जांच', desc: 'Check BP stage, temperature °F/°C & heart rate.' },
+      { id: 'bmi-wellness', tier: 'basic', icon: '⚖️', en: 'BMI, BMR & Water', hi: 'BMI और कैलोरी', desc: 'BMI gauge, ideal weight, BMR & hydration goal.' },
+      { id: 'report-analyzer', tier: 'advanced', icon: '📄', en: 'Medical Report OCR', hi: 'मेडिकल रिपोर्ट जांच', desc: 'Upload lab file or try sample to decode markers.' },
+      { id: 'ai-assistant', tier: 'advanced', icon: '🤖', en: 'AI Health Copilot', hi: 'AI स्वास्थ्य सहायक', desc: 'Bilingual Q&A and smart questions for your doctor.' },
+      { id: 'diabetes-risk', tier: 'advanced', icon: '🩸', en: 'Diabetes Risk Check', hi: 'डायबिटीज जोखिम', desc: 'Interactive metabolic screening & BMI evaluation.' },
+      { id: 'heart-health', tier: 'advanced', icon: '💓', en: 'Heart Health Check', hi: 'हृदय स्वास्थ्य', desc: 'Cardiovascular wellness factors & next steps.' },
+      { id: 'interaction-checker', tier: 'advanced', icon: '💊', en: 'Medicine Interactions', hi: 'दवा सावधानी जांच', desc: 'Awareness notes across medicines & supplements.' },
+      { id: 'future-story', tier: 'advanced', icon: '📈', en: 'Future Story Mode', hi: '10-वर्षीय स्वास्थ्य कहानी', desc: '10-year educational habit trajectory simulator.' }
+    ];
+
+    function applyTheme() {
+      document.documentElement.className = STATE.theme;
+      document.getElementById('themeBtn').textContent = STATE.theme === 'dark' ? '☀️' : '🌙';
+    }
+    function toggleTheme() {
+      STATE.theme = STATE.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('aih_theme', STATE.theme);
+      applyTheme();
+    }
+    function toggleLang() {
+      STATE.lang = STATE.lang === 'en' ? 'hi' : 'en';
+      localStorage.setItem('aih_lang', STATE.lang);
+      document.getElementById('langBtn').textContent = STATE.lang === 'en' ? 'EN' : 'हिं';
+      render();
+    }
+    function saveAssessment(title, label, summary) {
+      STATE.history.unshift({ id: Date.now(), title, label, summary, at: new Date().toLocaleString() });
+      STATE.history = STATE.history.slice(0, 20);
+      localStorage.setItem('aih_history', JSON.stringify(STATE.history));
+    }
+
+    function openView(view) {
+      STATE.view = view;
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const t = btn.getAttribute('data-tab');
+        btn.classList.toggle('active', t === view || (t === 'tools' && TOOLS.some(x => x.id === view) && view !== 'ai-assistant' && view !== 'report-analyzer'));
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    function noticeHtml() {
+      const hi = STATE.lang === 'hi';
+      return `<div class="notice"><strong>⚠️ ${hi ? 'महत्वपूर्ण सूचना:' : 'Educational Notice:'}</strong> ${
+        hi
+          ? 'यह ऐप केवल सामान्य स्वास्थ्य शिक्षा के लिए है — किसी डॉक्टर के निदान या आपातकालीन चिकित्सा का विकल्प नहीं है।'
+          : 'Educational health information only — never replaces a licensed doctor diagnosis or emergency care.'
+      }</div>`;
+    }
+
+    function renderHome() {
+      const hi = STATE.lang === 'hi';
+      const latest = STATE.vitals[STATE.vitals.length - 1];
+      return `
+        <div class="card">
+          <span class="pill">Smarter Healthcare · Better Decisions</span>
+          <h1>${hi ? 'आर्टिफिशियल इंटेलिजेंस के साथ <span class="grad">स्मार्ट स्वास्थ्य सेवा</span>' : 'Revolutionizing Healthcare with <span class="grad">Artificial Intelligence</span>'}</h1>
+          <p>${hi ? 'लक्षण समझें, ब्लड प्रेशर और रिपोर्ट जांचें, और डॉक्टर से बेहतर संवाद के लिए तैयार रहें।' : 'Check symptoms, decode lab reports, track vitals, and explore 9 Basic & Advanced AI health education tools right on your phone.'}</p>
+          <div class="grid-2" style="margin-top:12px;">
+            <button class="btn" onclick="openView('tools')">${hi ? 'सभी 9 टूल्स खोलें' : 'Explore 9 Tools'}</button>
+            <button class="btn-sec" onclick="openView('symptom-checker')">${hi ? 'लक्षण जांचें' : 'Check Symptoms'}</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h3 style="margin:0;">${hi ? 'स्वास्थ्य सारांश (डेमो)' : 'Quick Health Snapshot'}</h3>
+            <span class="pill pill-basic">${latest.sys}/${latest.dia} mmHg</span>
+          </div>
+          <div class="grid-3">
+            <div style="background:var(--card2);padding:10px;border-radius:12px;text-align:center;">
+              <div style="font-size:18px;font-weight:800;color:var(--cyan);">9</div>
+              <div style="font-size:10px;color:var(--muted);">AI Tools</div>
+            </div>
+            <div style="background:var(--card2);padding:10px;border-radius:12px;text-align:center;">
+              <div style="font-size:18px;font-weight:800;color:var(--violet);">${latest.hr}</div>
+              <div style="font-size:10px;color:var(--muted);">BPM Pulse</div>
+            </div>
+            <div style="background:var(--card2);padding:10px;border-radius:12px;text-align:center;">
+              <div style="font-size:18px;font-weight:800;color:var(--emerald);">${STATE.history.length}</div>
+              <div style="font-size:10px;color:var(--muted);">Saved Logs</div>
+            </div>
+          </div>
+        </div>
+
+        ${noticeHtml()}
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 2px 10px;">
+          <h2 style="margin:0;">${hi ? 'लोकप्रिय टूल्स' : 'Popular Tools'}</h2>
+          <button class="icon-btn" onclick="openView('tools')">${hi ? 'सभी देखें →' : 'See All →'}</button>
+        </div>
+        <div class="grid-2">
+          ${TOOLS.slice(0, 4).map(t => `
+            <div class="tool-card" onclick="openView('${t.id}')">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <span style="font-size:22px;">${t.icon}</span>
+                  <span class="pill ${t.tier === 'basic' ? 'pill-basic' : 'pill-adv'}">${t.tier}</span>
+                </div>
+                <h3>${hi ? t.hi : t.en}</h3>
+                <p style="font-size:11.5px;margin-bottom:0;">${t.desc}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderTools() {
+      const hi = STATE.lang === 'hi';
+      const list = TOOLS.filter(t => STATE.tierFilter === 'all' || t.tier === STATE.tierFilter);
+      return `
+        <div class="card">
+          <h2>${hi ? 'Basic से Advanced AI टूल्स (9)' : 'Basic to Advanced Tools (9)'}</h2>
+          <p>${hi ? 'अपनी जरूरत के अनुसार Basic या Advanced AI टूल चुनें।' : 'Tap any module to launch immediately — works offline on your phone.'}</p>
+          <div class="tabs">
+            <button class="tab-btn ${STATE.tierFilter==='all'?'active':''}" onclick="STATE.tierFilter='all';render()">All (9)</button>
+            <button class="tab-btn ${STATE.tierFilter==='basic'?'active':''}" onclick="STATE.tierFilter='basic';render()">Basic (3)</button>
+            <button class="tab-btn ${STATE.tierFilter==='advanced'?'active':''}" onclick="STATE.tierFilter='advanced';render()">Advanced (6)</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          ${list.map(t => `
+            <div class="tool-card" onclick="openView('${t.id}')">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <span style="font-size:24px;">${t.icon}</span>
+                  <span class="pill ${t.tier === 'basic' ? 'pill-basic' : 'pill-adv'}">${t.tier}</span>
+                </div>
+                <h3>${hi ? t.hi : t.en}</h3>
+                <p style="font-size:11.5px;margin-bottom:0;">${t.desc}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderSymptomChecker() {
+      const common = ['Fever', 'Headache', 'Cough', 'Fatigue', 'Sore Throat', 'Nausea', 'Dizziness', 'Chest Pain'];
+      return `
+        ${noticeHtml()}
+        <div class="card">
+          <h2>🩺 AI Symptom Checker</h2>
+          <label>Tap Common Symptoms</label>
+          <div>
+            ${common.map(s => `<span class="chip ${STATE.selectedSymptoms.includes(s)?'active':''}" onclick="toggleSym('${s}')">${s}</span>`).join('')}
+          </div>
+          <label for="symCustom">Add Custom Symptom</label>
+          <div style="display:flex;gap:8px;margin-bottom:10px;">
+            <input id="symCustom" class="input" style="margin:0;" placeholder="e.g., Body aches" />
+            <button class="icon-btn" onclick="addCustomSym()">+ Add</button>
+          </div>
+          <div class="grid-2">
+            <div><label>Duration</label><select id="symDur"><option>Under 24h</option><option selected>2-3 days</option><option>4-7 days</option></select></div>
+            <div><label>Severity</label><select id="symSev"><option value="mild">Mild</option><option value="moderate">Moderate</option><option value="severe">Severe</option></select></div>
+          </div>
+          <button class="btn" onclick="runSymptoms()">Analyze Educational Guidance</button>
+          <div id="symOut"></div>
+        </div>`;
+    }
+
+    function toggleSym(s) {
+      STATE.selectedSymptoms = STATE.selectedSymptoms.includes(s)
+        ? STATE.selectedSymptoms.filter(x => x !== s)
+        : [...STATE.selectedSymptoms, s];
+      render();
+    }
+    function addCustomSym() {
+      const el = document.getElementById('symCustom');
+      const v = el.value.trim();
+      if (v && !STATE.selectedSymptoms.includes(v)) STATE.selectedSymptoms.push(v);
+      render();
+    }
+    function runSymptoms() {
+      const sev = document.getElementById('symSev').value;
+      const dur = document.getElementById('symDur').value;
+      const joined = STATE.selectedSymptoms.join(', ').toLowerCase();
+      const urgent = sev === 'severe' || joined.includes('chest pain');
+      const urgency = urgent ? 'Prompt Medical Attention Advised' : sev === 'moderate' ? 'Schedule Doctor Visit' : 'Routine Self-Care & Monitoring';
+      const summary = urgent
+        ? 'Severe or chest-related symptoms require prompt in-person evaluation by a licensed clinician.'
+        : `Reported ${STATE.selectedSymptoms.join(', ') || 'symptoms'} (${sev}, ${dur}). Common everyday possibilities include viral upper respiratory strain, dehydration, or sleep/stress fatigue.`;
+      saveAssessment('Symptom Check', urgency, summary);
+      document.getElementById('symOut').innerHTML = `
+        <div class="result-box">
+          <span class="pill ${urgent ? 'pill-warn' : 'pill-basic'}">${urgency}</span>
+          <p style="margin-top:8px;color:var(--text);">${summary}</p>
+          <p style="font-size:12px;">• Hydrate well & rest 24–48h<br>• Track temperature twice daily<br>• Seek urgent care for breathing trouble, chest pain, or confusion</p>
+        </div>`;
+    }
+
+    function renderBloodPressure() {
+      return `
+        ${noticeHtml()}
+        <div class="card">
+          <h2>❤️ Blood Pressure & Vitals Checker</h2>
+          <div class="grid-2">
+            <div><label>Age</label><input id="bpAge" type="number" class="input" value="34" /></div>
+            <div><label>Heart Rate (bpm)</label><input id="bpHr" type="number" class="input" value="72" /></div>
+            <div><label>Systolic (Top)</label><input id="bpSys" type="number" class="input" value="122" /></div>
+            <div><label>Diastolic (Bottom)</label><input id="bpDia" type="number" class="input" value="78" /></div>
+          </div>
+          <label>Temperature (°F)</label>
+          <input id="bpTemp" type="number" step="0.1" class="input" value="98.6" />
+          <button class="btn" onclick="runBP()">Evaluate Vitals</button>
+          <div id="bpOut"></div>
+        </div>`;
+    }
+    function runBP() {
+      const sys = Number(document.getElementById('bpSys').value);
+      const dia = Number(document.getElementById('bpDia').value);
+      const hr = Number(document.getElementById('bpHr').value);
+      const temp = Number(document.getElementById('bpTemp').value);
+      let cat = 'Normal Educational Range';
+      if (sys >= 180 || dia >= 120) cat = 'Hypertensive Crisis Range (Seek Care)';
+      else if (sys >= 140 || dia >= 90) cat = 'Stage 2 High BP Range';
+      else if (sys >= 130 || dia >= 80) cat = 'Stage 1 High BP Range';
+      else if (sys >= 120 && dia < 80) cat = 'Elevated BP Range';
+      else if (sys < 90 || dia < 60) cat = 'Low BP Range';
+
+      STATE.vitals.push({ date: 'Now', sys, dia, hr, glu: 94 });
+      localStorage.setItem('aih_vitals', JSON.stringify(STATE.vitals.slice(-10)));
+      saveAssessment(`BP ${sys}/${dia} mmHg`, cat, `Temp ${temp}°F · Pulse ${hr} bpm`);
+
+      document.getElementById('bpOut').innerHTML = `
+        <div class="result-box">
+          <span class="pill pill-basic">${cat}</span>
+          <h3 style="margin-top:8px;">${sys}/${dia} mmHg · ${temp}°F · ${hr} bpm</h3>
+          <p>Sit calmly for 5 minutes before repeating measurements and keep a 7-day log for your physician.</p>
+        </div>`;
+    }
+
+    function renderBmi() {
+      return `
+        ${noticeHtml()}
+        <div class="card">
+          <h2>⚖️ BMI, BMR & Daily Water Calculator</h2>
+          <label>Height: <span id="hVal">172</span> cm</label>
+          <input type="range" min="130" max="210" value="172" oninput="calcBmi()" id="bmiH" />
+          <label>Weight: <span id="wVal">72</span> kg</label>
+          <input type="range" min="35" max="150" value="72" oninput="calcBmi()" id="bmiW" />
+          <label>Age (years)</label>
+          <input type="number" class="input" value="30" id="bmiAge" oninput="calcBmi()" />
+          <div id="bmiOut" class="result-box"></div>
+        </div>`;
+    }
+    function calcBmi() {
+      const h = Number(document.getElementById('bmiH')?.value || 172);
+      const w = Number(document.getElementById('bmiW')?.value || 72);
+      const age = Number(document.getElementById('bmiAge')?.value || 30);
+      document.getElementById('hVal').textContent = h;
+      document.getElementById('wVal').textContent = w;
+      const hm = h / 100;
+      const bmi = (w / (hm * hm)).toFixed(1);
+      const bmr = Math.round(10 * w + 6.25 * h - 5 * age + 5);
+      const water = (w * 0.033).toFixed(1);
+      const cat = bmi < 18.5 ? 'Underweight' : bmi < 25 ? 'Healthy Weight' : bmi < 30 ? 'Overweight' : 'Elevated Weight';
+      document.getElementById('bmiOut').innerHTML = `
+        <span class="pill pill-basic">${cat}</span>
+        <h3 style="margin-top:8px;">BMI: ${bmi} kg/m²</h3>
+        <p style="margin:4px 0;">Resting BMR: <strong>${bmr} kcal</strong> · Water Target: <strong>${water} L/day</strong></p>
+        <p style="margin:0;font-size:11px;">Healthy weight range for ${h}cm: ${Math.round(18.5*hm*hm)}–${Math.round(24.9*hm*hm)} kg</p>`;
+    }
+
+    function renderReport() {
+      return `
+        ${noticeHtml()}
+        <div class="card">
+          <h2>📄 Medical Report Analyzer</h2>
+          <p>Select a lab report (.txt, .pdf, or image) from your phone storage, or tap Sample Report to preview plain-language decoding.</p>
+          <input type="file" id="repFile" accept=".txt,.pdf,image/*" class="input" onchange="handleReportFile(event)" />
+          <button class="btn" onclick="loadSampleReport()">Load Sample Lab Report (Demo)</button>
+          <div id="repOut"></div>
+        </div>`;
+    }
+    function handleReportFile(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (file.type === 'text/plain' || file.name.endsWith('.txt')) {
+        const reader = new FileReader();
+        reader.onload = () => showParsedReport(file.name, String(reader.result || ''));
+        reader.readAsText(file);
+      } else {
+        showSampleValues(file.name, 'Uploaded safely on-device (no files sent externally). Showing sample marker breakdown:');
+      }
+    }
+    function loadSampleReport() {
+      showParsedReport('Sample-Wellness-Panel.txt', 'Hemoglobin: 13.8 g/dL\nFasting Glucose: 104 mg/dL\nLDL Cholesterol: 112 mg/dL\nTSH: 2.1 mIU/L');
+    }
+    function showParsedReport(name, text) {
+      const markers = [];
+      const hb = text.match(/(?:hemoglobin|hb)\s*[:\-]?\s*(\d+(?:\.\d+)?)/i);
+      const glu = text.match(/(?:glucose|sugar|fbs)\s*[:\-]?\s*(\d+(?:\.\d+)?)/i);
+      const ldl = text.match(/ldl\s*[:\-]?\s*(\d+(?:\.\d+)?)/i);
+      const tsh = text.match(/tsh\s*[:\-]?\s*(\d+(?:\.\d+)?)/i);
+      if (hb) markers.push({ k: 'Hemoglobin', v: hb[1] + ' g/dL', s: 'Oxygen-carrying protein in red blood cells.' });
+      if (glu) markers.push({ k: 'Fasting Glucose', v: glu[1] + ' mg/dL', s: 'Baseline blood sugar level after fasting.' });
+      if (ldl) markers.push({ k: 'LDL Cholesterol', v: ldl[1] + ' mg/dL', s: 'Lipoprotein tracked for cardiovascular health.' });
+      if (tsh) markers.push({ k: 'TSH (Thyroid)', v: tsh[1] + ' mIU/L', s: 'Regulates thyroid metabolism & energy.' });
+      if (!markers.length) return showSampleValues(name, 'File inspected privately on-device. Sample markers:');
+      saveAssessment('Lab Report: ' + name, markers.length + ' Markers', 'Decoded locally on device');
+      document.getElementById('repOut').innerHTML = `<div class="result-box"><strong>${name}</strong><br><br>${
+        markers.map(m => `<div style="margin-bottom:8px;"><strong>${m.k}: ${m.v}</strong><br><span style="font-size:12px;color:var(--muted);">${m.s}</span></div>`).join('')
+      }</div>`;
+    }
+    function showSampleValues(name, note) {
+      document.getElementById('repOut').innerHTML = `<div class="result-box"><strong>${name}</strong><p>${note}</p>
+        <p style="font-size:12px;">• <strong>Hemoglobin:</strong> 13.8 g/dL (Ref 12–17.2)<br>• <strong>Fasting Glucose:</strong> 104 mg/dL (Ref 70–99)<br>• <strong>TSH:</strong> 2.1 mIU/L (Ref 0.4–4.5)</p></div>`;
+    }
+
+    function renderCopilot() {
+      return `
+        ${noticeHtml()}
+        <div class="card">
+          <h2>🤖 AI Health Education Copilot</h2>
+          <div style="margin-bottom:10px;">
+            <span class="chip" onclick="sendChat('Why does BP vary morning vs evening?')">BP morning vs evening?</span>
+            <span class="chip" onclick="sendChat('Difference between glucose and HbA1c?')">Glucose vs HbA1c?</span>
+          </div>
+          <div id="chatBox" style="max-height:300px;overflow-y:auto;margin-bottom:10px;">
+            ${STATE.chat.map(m => `<div class="chat-msg ${m.role==='user'?'chat-user':'chat-bot'}">${m.text}</div>`).join('')}
+          </div>
+          <div style="display:flex;gap:8px;">
+            <input id="chatIn" class="input" style="margin:0;" placeholder="Ask a health question..." />
+            <button class="btn" style="width:auto;padding:0 16px;" onclick="sendChat()">Ask</button>
+          </div>
+        </div>`;
+    }
+    function sendChat(preset) {
+      const inp = document.getElementById('chatIn');
+      const q = (preset || inp.value).trim();
+      if (!q) return;
+      STATE.chat.push({ role: 'user', text: q });
+      const lq = q.toLowerCase();
+      let ans = 'Write down when symptoms started, bring your medication list, and ask your doctor which baseline blood test or warning signs matter most for you.';
+      if (lq.includes('bp') || lq.includes('pressure')) {
+        ans = 'Blood pressure shifts naturally with stress, caffeine, and activity. Clinicians look at calm, seated 7-day trends rather than one single reading.';
+      } else if (lq.includes('hba1c') || lq.includes('glucose') || lq.includes('sugar')) {
+        ans = 'Fasting glucose shows today’s baseline sugar, whereas HbA1c reflects roughly a 2–3 month average. Doctors review both together.';
+      }
+      STATE.chat.push({ role: 'bot', text: ans });
+      render();
+    }
+
+    function renderDiabetes() {
+      return `
+        ${noticeHtml()}
+        <div class="card">
+          <h2>🩸 Diabetes Risk Assessment</h2>
+          <div class="grid-3">
+            <div><label>Age</label><input id="dmAge" type="number" class="input" value="38" /></div>
+            <div><label>Height cm</label><input id="dmH" type="number" class="input" value="172" /></div>
+            <div><label>Weight kg</label><input id="dmW" type="number" class="input" value="76" /></div>
+          </div>
+          <label>Family History</label>
+          <select id="dmFam"><option value="0">None</option><option value="1" selected>Extended relative</option><option value="2">Immediate parent/sibling</option></select>
+          <label>Weekly Activity</label>
+          <select id="dmAct"><option value="0">Active 150+ min/wk</option><option value="1" selected>Moderate</option><option value="2">Mostly sedentary</option></select>
+          <button class="btn" onclick="runDiabetes()">Calculate Educational Risk</button>
+          <div id="dmOut"></div>
+        </div>`;
+    }
+    function runDiabetes() {
+      const age = Number(document.getElementById('dmAge').value);
+      const hm = Number(document.getElementById('dmH').value) / 100;
+      const w = Number(document.getElementById('dmW').value);
+      const bmi = Number((w / (hm * hm)).toFixed(1));
+      const pts = (age >= 45 ? 2 : 1) + (bmi >= 25 ? 2 : 0) + Number(document.getElementById('dmFam').value) + Number(document.getElementById('dmAct').value);
+      const cat = pts >= 6 ? 'Elevated Educational Risk' : pts >= 4 ? 'Moderate Educational Risk' : 'Low Educational Risk';
+      saveAssessment('Diabetes Screening', cat, `BMI ${bmi} · Score ${pts}/8`);
+      document.getElementById('dmOut').innerHTML = `<div class="result-box"><span class="pill pill-adv">${cat}</span><p style="margin-top:8px;color:var(--text);">BMI: ${bmi} kg/m² · Score: ${pts}/8. Not a diagnosis — discuss HbA1c testing with your doctor.</p></div>`;
+    }
+
+    function renderHeart() {
+      return `
+        ${noticeHtml()}
+        <div class="card">
+          <h2>💓 Heart Health Assessment</h2>
+          <div class="grid-2">
+            <div><label>Age</label><input id="hhAge" type="number" class="input" value="40" /></div>
+            <div><label>Systolic BP</label><input id="hhBp" type="number" class="input" value="124" /></div>
+          </div>
+          <label>Smoking Status</label>
+          <select id="hhSmk"><option value="2">Never</option><option value="9">Former</option><option value="22">Current</option></select>
+          <label>Weekly Exercise (min)</label>
+          <input id="hhEx" type="number" class="input" value="140" />
+          <button class="btn" onclick="runHeart()">Generate Heart Report</button>
+          <div id="hhOut"></div>
+        </div>`;
+    }
+    function runHeart() {
+      const bp = Number(document.getElementById('hhBp').value);
+      const smk = Number(document.getElementById('hhSmk').value);
+      const ex = Number(document.getElementById('hhEx').value);
+      const score = Math.min(95, (bp >= 140 ? 24 : bp >= 130 ? 15 : 8) + smk + (ex < 90 ? 15 : 4));
+      const tier = score >= 45 ? 'Higher Attention Tier' : score >= 25 ? 'Moderate Wellness Tier' : 'Favorable Wellness Tier';
+      saveAssessment('Heart Health Check', tier, `Educational index ${score}/100`);
+      document.getElementById('hhOut').innerHTML = `<div class="result-box"><span class="pill pill-adv">${tier}</span><h3 style="margin-top:8px;">Index: ${score} / 100</h3><p>Focus on 150+ min/wk aerobic movement, fiber-rich nutrition, and routine lipid checks.</p></div>`;
+    }
+
+    function renderInteractions() {
+      return `
+        ${noticeHtml()}
+        <div class="card">
+          <h2>💊 Medication & Supplement Interactions</h2>
+          <label>Item 1</label><input id="med1" class="input" value="Aspirin" />
+          <label>Item 2</label><input id="med2" class="input" value="Ibuprofen" />
+          <button class="btn" onclick="runMed()">Check Awareness Notes</button>
+          <div id="medOut"></div>
+        </div>`;
+    }
+    function runMed() {
+      const a = document.getElementById('med1').value.trim();
+      const b = document.getElementById('med2').value.trim();
+      const pair = (a + ' ' + b).toLowerCase();
+      let msg = 'No high-frequency interaction rule matched in the offline reference set. Always confirm with your pharmacist.';
+      if (pair.includes('aspirin') && pair.includes('ibuprofen')) msg = 'Major Awareness: Combining NSAIDs like Ibuprofen with Aspirin can irritate the stomach lining and affect bleeding risk. Ask your doctor/pharmacist first.';
+      else if (pair.includes('iron') && pair.includes('calcium')) msg = 'Timing Note: Calcium can reduce iron absorption — pharmacists often recommend spacing doses by 2–4 hours.';
+      document.getElementById('medOut').innerHTML = `<div class="result-box"><strong>${a} + ${b}</strong><p style="margin-top:6px;">${msg}</p></div>`;
+    }
+
+    function renderFutureStory() {
+      return `
+        ${noticeHtml()}
+        <div class="card">
+          <h2>📈 Future Disease Story Mode</h2>
+          <p>Educational lifestyle simulation (never predicts individual disease with certainty).</p>
+          <label>Exercise Days/Week: <span id="fsExV">4</span></label>
+          <input type="range" min="0" max="7" value="4" id="fsEx" oninput="runStory()" />
+          <label>Sleep Hours/Night: <span id="fsSlV">7</span>h</label>
+          <input type="range" min="4" max="10" value="7" id="fsSl" oninput="runStory()" />
+          <div id="fsOut" class="result-box"></div>
+        </div>`;
+    }
+    function runStory() {
+      const ex = Number(document.getElementById('fsEx')?.value || 4);
+      const sl = Number(document.getElementById('fsSl')?.value || 7);
+      document.getElementById('fsExV').textContent = ex;
+      document.getElementById('fsSlV').textContent = sl;
+      const idx = Math.min(95, Math.round((ex/7)*45 + (sl/8)*40 + 10));
+      document.getElementById('fsOut').innerHTML = `
+        <span class="pill pill-adv">Habit Wellness Index: ${idx}/100</span>
+        <p style="margin-top:8px;"><strong>Year 1:</strong> Steady energy & sleep recovery.<br>
+        <strong>Year 5:</strong> Improved cardiovascular & metabolic resilience.<br>
+        <strong>Year 10:</strong> Daily habits compound alongside routine checkups.</p>`;
+    }
+
+    function renderDashboard() {
+      const latest = STATE.vitals[STATE.vitals.length - 1];
+      const score = Math.max(55, Math.min(96, Math.round(88 - Math.max(0, (latest.sys - 120) * 0.4))));
+      return `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <span class="pill pill-warn">Illustrative Indicator</span>
+              <h2 style="margin-top:6px;">Wellness Score: <span class="grad">${score}/100</span></h2>
+              <p style="margin:0;">Latest BP: ${latest.sys}/${latest.dia} mmHg · HR: ${latest.hr} bpm</p>
+            </div>
+            <div class="logo" style="width:52px;height:52px;font-size:18px;">${score}</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Saved Health History (${STATE.history.length})</h3>
+          ${STATE.history.length === 0 ? '<p>Run any AI tool above to save entries here.</p>' :
+            STATE.history.slice(0, 6).map(h => `
+              <div style="border-top:1px solid var(--border);padding:10px 0;">
+                <div style="display:flex;justify-content:space-between;gap:6px;">
+                  <strong style="font-size:13px;">${h.title}</strong>
+                  <span class="pill pill-basic">${h.label}</span>
+                </div>
+                <p style="margin:4px 0 0;font-size:11.5px;">${h.summary}</p>
+              </div>
+            `).join('')
+          }
+        </div>
+
+        <div class="card">
+          <h3>Optional Cloud Server Sync</h3>
+          <p style="font-size:12px;">App works standalone right now. Optionally enter your Vercel HTTPS URL to switch to live cloud AI.</p>
+          <input id="optUrl" class="input" placeholder="https://your-app.vercel.app (optional)" />
+          <div class="grid-2">
+            <button class="btn-sec" onclick="connectOptional()">Connect Cloud URL</button>
+            <button class="btn-sec" onclick="window.AndroidAppBridge && window.AndroidAppBridge.requestPermissionsNow()">Permissions</button>
+          </div>
+        </div>`;
+    }
+    function connectOptional() {
+      const u = document.getElementById('optUrl')?.value.trim();
+      if (u && window.AndroidAppBridge) window.AndroidAppBridge.saveAndOpenUrl(u);
+    }
+
+    function render() {
+      const root = document.getElementById('appRoot');
+      const v = STATE.view;
+      if (v === 'home') root.innerHTML = renderHome();
+      else if (v === 'tools') root.innerHTML = renderTools();
+      else if (v === 'symptom-checker') root.innerHTML = renderSymptomChecker();
+      else if (v === 'blood-pressure') root.innerHTML = renderBloodPressure();
+      else if (v === 'bmi-wellness') { root.innerHTML = renderBmi(); calcBmi(); }
+      else if (v === 'report-analyzer') root.innerHTML = renderReport();
+      else if (v === 'ai-assistant') root.innerHTML = renderCopilot();
+      else if (v === 'diabetes-risk') root.innerHTML = renderDiabetes();
+      else if (v === 'heart-health') root.innerHTML = renderHeart();
+      else if (v === 'interaction-checker') root.innerHTML = renderInteractions();
+      else if (v === 'future-story') { root.innerHTML = renderFutureStory(); runStory(); }
+      else if (v === 'dashboard') root.innerHTML = renderDashboard();
+    }
+
+    applyTheme();
+    document.getElementById('langBtn').textContent = STATE.lang === 'en' ? 'EN' : 'हिं';
+    render();
+  </script>
+</body>
+</html>
